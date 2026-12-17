@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081426">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="WIZFLOW AI - Create smarter content with AI">
+<title>WIZFLOW AI</title>
+<style>
+:root{--bg:#07111f;--panel:#101f33;--panel2:#152942;--text:#f4f7fb;--muted:#9db0c7;--blue:#3988ff;--cyan:#42d6df;--line:#263b55}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#07111f,#0b1b30 65%,#07111f);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:720px;margin:auto;padding:20px 16px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-weight:900;font-size:21px;color:#061426}
+h1{font-size:19px;margin:0;letter-spacing:.5px}.tag{font-size:11px;color:var(--muted);margin-top:2px}
+select, input, button, textarea{font:inherit}.lang{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px}
+.hero{padding:22px 20px;border:1px solid #23466b;border-radius:20px;background:linear-gradient(135deg,#10294a,#102036);margin-bottom:20px}
+.hero h2{font-size:25px;line-height:1.15;margin:0 0 8px}.hero p{margin:0;color:#b8cbe0;font-size:14px;line-height:1.5}
+.pill{display:inline-block;margin-bottom:12px;color:#9eeaf0;background:#123c50;border:1px solid #236179;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:700}
+.card{background:rgba(16,31,51,.96);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+h3{font-size:16px;margin:0 0 15px}.field{margin-bottom:14px}label{display:block;font-size:13px;color:#c4d3e4;margin-bottom:7px}
+input,select.fieldinput,textarea{width:100%;background:#09182a;border:1px solid #2a405b;border-radius:11px;padding:12px;color:var(--text);outline:none}
+input:focus,select.fieldinput:focus,textarea:focus{border-color:var(--blue)}
+select.fieldinput{appearance:auto}textarea{min-height:145px;resize:vertical;line-height:1.5}
+button{border:0;border-radius:12px;padding:13px 16px;font-weight:750;cursor:pointer}
+.primary{width:100%;background:linear-gradient(90deg,#347df1,#25b8cf);color:white}
+.secondary{background:#1a304b;color:#e8f2ff;border:1px solid #34506e}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.foot{text-align:center;color:#8298b2;font-size:11px;margin-top:22px}
+.hidden{display:none}.status{font-size:12px;color:#8ee6b1;margin-top:9px;min-height:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">W</div><div><h1>WIZFLOW AI</h1><div class="tag" id="tagline">Your ideas. Powered by AI.</div></div></div>
+    <select class="lang" id="language" aria-label="Language">
+      <option value="fr">FR</option><option value="en">EN</option>
+    </select>
+  </header>
+
+  <section class="hero">
+    <span class="pill" id="pill">TON ASSISTANT DE CONTENU</span>
+    <h2 id="heroTitle">Transforme tes idées en contenu.</h2>
+    <p id="heroText">Prépare des prompts de qualité pour créer des publications, des publicités et des descriptions avec l'IA.</p>
+  </section>
+
+  <section class="card">
+    <h3 id="formTitle">Créer un contenu</h3>
+    <div class="field">
+      <label for="topic" id="topicLabel">Quel est ton sujet ou ton produit ?</label>
+      <input id="topic" maxlength="180" placeholder="Ex. : Boutique de vêtements à Antananarivo">
+    </div>
+    <div class="field">
+      <label for="businessMode" id="businessModeLabel">Mode Business</label>
+      <select class="fieldinput" id="businessMode">
+        <option value="general">Général</option>
+        <option value="shop">Boutique</option>
+        <option value="marketing">Marketing</option>
+        <option value="creator">Influenceur / Créateur</option>
+        <option value="subscription">Abonnement</option>
+        <option value="company">Entreprise</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="network" id="networkLabel">Plateforme</label>
+      <select class="fieldinput" id="network">
+        <option>Facebook</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>LinkedIn</option><option>Website / Blog</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="kind" id="kindLabel">Type de contenu</label>
+      <select class="fieldinput" id="kind">
+        <option value="post">Publication</option><option value="ad">Publicité</option><option value="description">Description de produit</option><option value="ideas">Idées de contenu</option><option value="script">Script vidéo courte</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="style" id="styleLabel">Style</label>
+      <select class="fieldinput" id="style">
+        <option value="professional">Professionnel</option><option value="friendly">Amical</option><option value="persuasive">Persuasif</option><option value="creative">Créatif</option><option value="simple">Simple et direct</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="outputLang" id="outputLabel">Langue du contenu</label>
+      <select class="fieldinput" id="outputLang"><option value="French">Français</option><option value="English">English</option></select>
+    </div>
+    <button class="primary" id="generate">Générer mon prompt IA</button>
+    <div class="status" id="formStatus" aria-live="polite"></div>
+  </section>
+
+  <section class="card hidden" id="resultCard">
+    <h3 id="resultTitle">Ton prompt est prêt</h3>
+    <textarea id="result" readonly></textarea>
+    <div class="actions">
+      <button class="primary" id="copy">Copier le prompt</button>
+      <button class="secondary" id="openChat">Ouvrir ChatGPT</button>
+    </div>
+    <p class="note" id="resultNote">Copie ce prompt puis colle-le dans ChatGPT pour obtenir ton contenu. La génération intégrée sera ajoutée dans une prochaine version.</p>
+    <div class="status" id="copyStatus" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h3 id="howTitle">Comment ça fonctionne ?</h3>
+    <p class="note" id="howText">1. Décris ton idée. 2. Choisis ton mode Business, le réseau et le style. 3. Génère ton prompt. 4. Copie-le dans ChatGPT.</p>
+  </section>
+  <footer class="foot">WIZFLOW AI • Version 1.0 • Made to create</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const translations={
+fr:{tagline:"Your ideas. Powered by AI.",pill:"TON ASSISTANT DE CONTENU",heroTitle:"Transforme tes idées en contenu.",heroText:"Prépare des prompts de qualité pour créer des publications, des publicités et des descriptions avec l'IA.",formTitle:"Créer un contenu",topicLabel:"Quel est ton sujet ou ton produit ?",topicPlaceholder:"Ex. : Boutique de vêtements à Antananarivo",businessModeLabel:"Mode Business",networkLabel:"Plateforme",kindLabel:"Type de contenu",styleLabel:"Style",outputLabel:"Langue du contenu",generate:"Générer mon prompt IA",empty:"Écris d'abord ton sujet ou ton produit.",ready:"Ton prompt est prêt",copy:"Copier le prompt",open:"Ouvrir ChatGPT",note:"Copie ce prompt puis colle-le dans ChatGPT pour obtenir ton contenu. La génération intégrée sera ajoutée dans une prochaine version.",howTitle:"Comment ça fonctionne ?",howText:"1. Décris ton idée. 2. Choisis ton mode Business, le réseau et le style. 3. Génère ton prompt. 4. Copie-le dans ChatGPT.",copied:"Prompt copié !",copyFail:"Sélectionne et copie le texte manuellement.",kinds:{post:"une publication pour les réseaux sociaux",ad:"une publicité marketing",description:"une description de produit",ideas:"une liste d'idées de contenu",script:"un script pour une courte vidéo"},styles:{professional:"professionnel",friendly:"amical et accessible",persuasive:"persuasif",creative:"créatif et original",simple:"simple et direct"},modes:{general:"activité générale",shop:"boutique / commerce",marketing:"service de marketing",creator:"influenceur / créateur de contenu",subscription:"service par abonnement",company:"entreprise"}},
+en:{tagline:"Your ideas. Powered by AI.",pill:"YOUR CONTENT ASSISTANT",heroTitle:"Turn your ideas into content.",heroText:"Create quality prompts for social posts, ads and product descriptions with AI.",formTitle:"Create content",topicLabel:"What is your topic or product?",topicPlaceholder:"e.g. Clothing shop in Antananarivo",businessModeLabel:"Business mode",networkLabel:"Platform",kindLabel:"Content type",styleLabel:"Style",outputLabel:"Content language",generate:"Generate my AI prompt",empty:"Please enter your topic or product first.",ready:"Your prompt is ready",copy:"Copy prompt",open:"Open ChatGPT",note:"Copy this prompt and paste it into ChatGPT to generate your content. Built-in AI generation will come in a later version.",howTitle:"How does it work?",howText:"1. Describe your idea. 2. Choose a Business mode, platform and style. 3. Generate your prompt. 4. Copy it into ChatGPT.",copied:"Prompt copied!",copyFail:"Select and copy the text manually.",kinds:{post:"a social media post",ad:"a marketing advertisement",description:"a product description",ideas:"a list of content ideas",script:"a short-video script"},styles:{professional:"professional",friendly:"friendly and approachable",persuasive:"persuasive",creative:"creative and original",simple:"simple and direct"},modes:{general:"general business",shop:"shop / retail store",marketing:"marketing service",creator:"influencer / content creator",subscription:"subscription service",company:"company"}}
+};
+function setLanguage(lang){
+const t=translations[lang];document.documentElement.lang=lang;
+["tagline","pill","heroTitle","heroText","formTitle","topicLabel","businessModeLabel","networkLabel","kindLabel","styleLabel","outputLabel","generate"].forEach(k=>$(k).textContent=t[k]);
+$("topic").placeholder=t.topicPlaceholder;$("resultTitle").textContent=t.ready;$("copy").textContent=t.copy;$("openChat").textContent=t.open;$("resultNote").textContent=t.note;$("howTitle").textContent=t.howTitle;$("howText").textContent=t.howText;
+}
+$("language").addEventListener("change",e=>setLanguage(e.target.value));
+$("generate").addEventListener("click",()=>{
+const lang=$("language").value,t=translations[lang],topic=$("topic").value.trim();
+if(!topic){$("formStatus").textContent=t.empty;$("topic").focus();return}
+const businessMode=$("businessMode").value,network=$("network").value,kind=$("kind").value,style=$("style").value,out=$("outputLang").value;
+const modeGuide={
+general:"Adapte le contenu à l'activité décrite.",
+shop:"Mets en valeur les produits et invite les clients à découvrir la boutique. N'invente ni stock ni prix.",
+marketing:"Mets en avant le problème du client, la valeur du service et un appel à l'action clair.",
+creator:"Privilégie une accroche captivante, un ton authentique et l'engagement de la communauté.",
+subscription:"Explique clairement la valeur de l'abonnement et invite à demander les détails. N'invente aucun tarif, avantage ou condition.",
+company:"Adopte une communication crédible, claire et adaptée à l'image d'une entreprise."
+};
+const modeGuideEn={
+general:"Adapt the content to the described activity.",
+shop:"Highlight the products and invite customers to discover the shop. Do not invent stock or prices.",
+marketing:"Highlight the customer's problem, the service value and a clear call to action.",
+creator:"Use an engaging hook, an authentic tone and encourage community interaction.",
+subscription:"Explain the value of the subscription and invite people to ask for details. Do not invent prices, benefits or terms.",
+company:"Use credible, clear communication suited to a company's image."
+};
+const prompt=lang==="fr"
+?`Agis comme un expert en marketing digital et en création de contenu.\n\nActivité : ${t.modes[businessMode]}\nSujet ou produit : ${topic}\nConsigne spécifique : ${modeGuide[businessMode]}\nPlateforme : ${network}\nContenu demandé : ${t.kinds[kind]}\nStyle : ${t.styles[style]}\nLangue de sortie : ${out==="French"?"français":"anglais"}\n\nCrée un contenu professionnel, clair, original et adapté à la plateforme. Utilise une accroche efficace, un appel à l'action pertinent et des hashtags si cela convient. N'invente pas de prix, d'adresse ou de caractéristiques qui ne sont pas fournis.`
+:`Act as a digital marketing and content creation expert.\n\nBusiness type: ${t.modes[businessMode]}\nTopic or product: ${topic}\nSpecific guidance: ${modeGuideEn[businessMode]}\nPlatform: ${network}\nRequested content: ${t.kinds[kind]}\nTone: ${t.styles[style]}\nOutput language: ${out}\n\nCreate professional, clear, original content suited to the platform. Include a strong hook, a relevant call to action and hashtags where appropriate. Do not invent prices, addresses or product features that were not provided.`;
+$("result").value=prompt;$("resultCard").classList.remove("hidden");$("formStatus").textContent="";$("copyStatus").textContent="";$("resultCard").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("copy").addEventListener("click",async()=>{
+const t=translations[$("language").value];
+try{await navigator.clipboard.writeText($("result").value);$("copyStatus").textContent=t.copied}
+catch(e){$("result").select();$("copyStatus").textContent=t.copyFail}
+});
+$("openChat").addEventListener("click",()=>window.open("https://chatgpt.com/","_blank"));
+setLanguage("fr");
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }
+</script>
+</body>
+</html>
